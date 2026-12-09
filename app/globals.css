@@ -78,7 +78,9 @@ h1 {
   background: #178477;
   font-weight: 700;
   text-decoration: none;
-  transition: background-color 150ms ease, transform 150ms ease;
+  transition:
+    background-color 150ms ease,
+    transform 150ms ease;
 }
 
 .official-link:hover {
@@ -95,4 +97,3 @@ h1 {
     transition: none;
   }
 }
-

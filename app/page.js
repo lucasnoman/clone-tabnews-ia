@@ -1,4 +1,4 @@
-import Confetti from "./confetti-loader";
+import Confetti from "./confetti-loader"
 
 export default function Home() {
   return (
@@ -26,5 +26,5 @@ export default function Home() {
         </a>
       </section>
     </main>
-  );
+  )
 }

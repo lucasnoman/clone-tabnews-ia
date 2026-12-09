@@ -4,6 +4,9 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
+    "format": "prettier --write . --ignore-unknown",
+    "format:check": "prettier --check . --ignore-unknown",
+    "lint": "eslint .",
     "start": "next start"
   },
   "dependencies": {
@@ -11,5 +14,10 @@
     "react": "^19.2.0",
     "react-confetti": "^6.4.0",
     "react-dom": "^19.2.0"
+  },
+  "devDependencies": {
+    "eslint": "^9.39.5",
+    "eslint-config-next": "^16.5.1",
+    "prettier": "^3.10.2"
   }
 }
