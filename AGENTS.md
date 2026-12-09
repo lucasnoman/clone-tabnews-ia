@@ -1,13 +1,17 @@
-# Sobre o projeto
+# Projeto
 
-Este projeto é uma aplicação web simples construída com Next.js e App Router. A página inicial exibe os nomes LUCAS, IRIA e HANA, centralizados e em letras maiúsculas.
+Este projeto usa Next.js com App Router, React e CSS global.
 
-## Estrutura e execução
+## Convenções
 
-- `app/page.js` define a página inicial.
-- `app/layout.js` define o layout raiz e os metadados.
-- `app/globals.css` contém os estilos globais.
+- Preserve a simplicidade da implementação.
+- Use as convenções do App Router.
+- Mantenha interfaces responsivas e acessíveis.
+- Use português do Brasil para textos e metadados voltados ao usuário.
 - Use Node.js 20.9 ou superior.
-- `npm run dev` inicia o servidor de desenvolvimento; `npm run build` cria a versão de produção e `npm start` a executa.
 
-Ao alterar o projeto, preserve sua simplicidade e use as convenções do App Router.
+## Comandos
+
+- `npm run dev`: inicia o servidor de desenvolvimento.
+- `npm run build`: cria a versão de produção.
+- `npm start`: executa a versão de produção.
