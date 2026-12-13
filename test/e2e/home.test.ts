@@ -15,11 +15,18 @@ function request(path: string): Promise<{ statusCode: number; body: string }> {
   })
 }
 
+function conteudoDoElemento(body: string, id: string): string | null {
+  const match = body.match(
+    new RegExp(`<[^>]+\\bid="${id}"[^>]*>([\\s\\S]*?)<\\/[^>]+>`),
+  )
+  return match ? match[1].trim() : null
+}
+
 describe("home", () => {
   it("retorna 200 e mostra 'Em Construção'", async () => {
     const { statusCode, body } = await request("/")
     expect(statusCode).toBe(200)
-    expect(body).toContain("Em Construção")
+    expect(conteudoDoElemento(body, "page-title")).toContain("Em Construção")
   })
 
   it("retorna 404 para endereço que não existe", async () => {
