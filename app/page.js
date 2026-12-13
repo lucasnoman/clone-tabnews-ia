@@ -6,7 +6,7 @@ export default function Home() {
       <Confetti />
       <section className="construction-card" aria-labelledby="page-title">
         <p className="eyebrow">Uma novidade está sendo construída</p>
-        <h1 id="page-title">Página Indisponível</h1>
+        <h1 id="page-title">Em Construção</h1>
         <p className="message">
           Estamos nesse exato momento reconstruindo o TabNews, um lugar na
           internet para quem trabalha com tecnologia e precisa consumir
