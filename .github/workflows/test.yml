@@ -7,17 +7,35 @@ on:
 
 jobs:
   test:
+    name: Testes
     runs-on: ubuntu-latest
+    services:
+      db:
+        image: postgres:19.0
+        env:
+          POSTGRES_USER: tabnews_dev
+          POSTGRES_PASSWORD: senha_dev_123
+          POSTGRES_DB: tabnews_dev
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U tabnews_dev -d tabnews_dev"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
     steps:
       - uses: actions/checkout@v4
 
       - name: Instalar dependências
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 24
           cache: "npm"
 
       - run: npm ci
+
+      - name: Preparar variáveis de ambiente
+        run: cp .env.example .env.development
 
       - name: Executar testes
         run: npm test

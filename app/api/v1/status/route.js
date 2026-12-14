@@ -9,7 +9,8 @@ const pool = new Pool({
 })
 
 export async function GET() {
-  const [maxConexoes, conexoesAbertas] = await Promise.all([
+  const [versao, maxConexoes, conexoesAbertas] = await Promise.all([
+    pool.query("SHOW server_version"),
     pool.query("SHOW max_connections"),
     pool.query("SELECT count(*) AS conexoes_abertas FROM pg_stat_activity"),
   ])
@@ -17,8 +18,7 @@ export async function GET() {
   return Response.json({
     dataHora: new Date().toISOString(),
     banco: {
-      // Versão errada de propósito para validar os checks do PR.
-      versao: "0.0.0",
+      versao: versao.rows[0].server_version,
       maxConexoes: Number(maxConexoes.rows[0].max_connections),
       conexoesAbertas: Number(conexoesAbertas.rows[0].conexoes_abertas),
     },
