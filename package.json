@@ -4,10 +4,13 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
+    "db:up": "docker compose up -d",
+    "db:down": "docker compose down",
+    "db:logs": "docker compose logs -f db",
     "format": "prettier --write . --ignore-unknown",
     "format:check": "prettier --check . --ignore-unknown",
     "lint": "eslint .",
-    "start": "next start",
+    "start": "node --env-file=.env.development node_modules/next/dist/bin/next start",
     "test": "npm run test:e2e",
     "test:e2e": "bash scripts/test-e2e.sh",
     "prepare": "husky"
@@ -20,11 +23,13 @@
   },
   "dependencies": {
     "next": "16.2.12",
+    "pg": "^8.23.1",
     "react": "^19.2.0",
     "react-confetti": "^6.4.0",
     "react-dom": "^19.2.0"
   },
   "devDependencies": {
+    "@vitest/eslint-plugin": "^1.6.28",
     "eslint": "^9.39.5",
     "eslint-config-next": "^16.5.1",
     "husky": "^9.1.7",
