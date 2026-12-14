@@ -18,7 +18,7 @@ trap cleanup EXIT
 
 npm run build
 
-next start >"$LOG_FILE" 2>&1 &
+node --env-file=.env.development node_modules/next/dist/bin/next start >"$LOG_FILE" 2>&1 &
 echo $! >"$PID_FILE"
 
 # Aguarda o servidor ficar disponível (máximo ~30s)
