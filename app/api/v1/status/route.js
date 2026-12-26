@@ -1,11 +1,12 @@
 import { Pool } from "pg"
 
 const pool = new Pool({
-  host: process.env.POSTGRES_HOST || "localhost",
-  port: Number(process.env.POSTGRES_PORT) || 5432,
-  user: process.env.POSTGRES_USER,
-  password: process.env.POSTGRES_PASSWORD,
-  database: process.env.POSTGRES_DB,
+  connectionString:
+    process.env.DATABASE_URL ||
+    `postgres://${process.env.POSTGRES_USER}:${process.env.POSTGRES_PASSWORD}@${process.env.POSTGRES_HOST ?? "localhost"}:${Number(process.env.POSTGRES_PORT) ?? 5432}/${process.env.POSTGRES_DB}`,
+  ssl: Boolean(process.env.DATABASE_URL)
+    ? { rejectUnauthorized: false }
+    : false,
 })
 
 export async function GET() {
