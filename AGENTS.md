@@ -22,3 +22,10 @@ Este projeto usa Next.js com App Router, React e CSS global.
 
 - Toda rota precisa de um teste E2E, que acessa o servidor e o banco de dados de verdade.
 - Os testes E2E ficam em `test/e2e/*.test.ts` e rodam com `npm run test`.
+
+## Fluxo de trabalho (GitHub Flow)
+
+- Sempre parta da branch `main` atualizada (`git pull origin main`) antes de criar uma nova branch.
+- Crie branches descritivas a partir da `main` para cada feature ou correção.
+- Abra um Pull Request para a `main` e faça o merge após a revisão.
+- Após o merge, apague a branch local e a branch remota correspondente.
