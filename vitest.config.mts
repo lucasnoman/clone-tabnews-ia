@@ -5,5 +5,8 @@ export default defineConfig({
     environment: "node",
     isolate: false,
     include: ["test/**/*.{test,spec}.?(c|m)[jt]s?(x)"],
+    expect: {
+      requireAssertions: true,
+    },
   },
 })

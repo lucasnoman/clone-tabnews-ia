@@ -3,10 +3,8 @@ import { Pool } from "pg"
 const pool = new Pool({
   connectionString:
     process.env.DATABASE_URL ||
-    `postgres://${process.env.POSTGRES_USER}:${process.env.POSTGRES_PASSWORD}@${process.env.POSTGRES_HOST ?? "localhost"}:${Number(process.env.POSTGRES_PORT) ?? 5432}/${process.env.POSTGRES_DB}`,
-  ssl: Boolean(process.env.DATABASE_URL)
-    ? { rejectUnauthorized: false }
-    : false,
+    `postgres://${process.env.POSTGRES_USER}:${process.env.POSTGRES_PASSWORD}@${process.env.POSTGRES_HOST ?? "localhost"}:${Number(process.env.POSTGRES_PORT) || 5432}/${process.env.POSTGRES_DB}`,
+  ssl: process.env.DATABASE_URL ? { rejectUnauthorized: false } : false,
 })
 
 export async function GET() {
